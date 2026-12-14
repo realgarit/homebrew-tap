@@ -1,12 +1,12 @@
 cask "phonedesk" do
-  version "3.44.2"
+  version "3.44.3"
 
   on_arm do
-    sha256 "08acefc797933c1b6959e7edcb1aaafc9fcd66a3c6c0dce912aae5168b8634bb"
+    sha256 "98602ac6bdd6156043ea4a705029f5f53f4495f0083ec25a2aa9b9f8926e67e8"
     url "https://github.com/realgarit/phonedesk/releases/download/v#{version}/phonedesk-osx-arm64.zip"
   end
   on_intel do
-    sha256 "5f229734a4f042ab6dc547f64b3302949c1a67f36428ebc6714235046a672fb3"
+    sha256 "9ad7bc420ee86f9c305109289d971831e3a09c99b79c922d2e7407614b2e3e7e"
     url "https://github.com/realgarit/phonedesk/releases/download/v#{version}/phonedesk-osx-x64.zip"
   end
 
