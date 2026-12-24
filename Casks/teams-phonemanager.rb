@@ -24,13 +24,11 @@ cask "teams-phonemanager" do
 
   # The app is ad-hoc signed (not notarized); clear quarantine so
   # Gatekeeper does not block the launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Teams Phone Manager.app"],
-                   sudo: false
+  # {{appdir}} is a Homebrew token, expanded at install time.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Teams Phone Manager.app"]
   end
 
-  zap trash: [
-    "~/Library/Preferences/ch.realgar.teams-phonemanager.plist",
-  ]
+  zap trash: "~/Library/Preferences/ch.realgar.teams-phonemanager.plist"
 end
